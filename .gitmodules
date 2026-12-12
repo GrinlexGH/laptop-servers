@@ -1,0 +1,3 @@
+[submodule "stacks/conan-notifier/app"]
+	path = stacks/conan-notifier/app
+	url = git@github.com:GrinlexGH/github-updates-notifier.git

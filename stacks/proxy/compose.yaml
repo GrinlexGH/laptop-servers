@@ -1,0 +1,33 @@
+services:
+  nginx:
+    image: nginx:latest
+    container_name: nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - proxy
+    volumes:
+      - ./conf/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ../../data/website/server/ssl:/etc/nginx/ssl:ro
+      - ../../data/website/frontend/deploy:/srv/website:ro
+      - ../../data/website/files:/srv/files:ro
+    secrets:
+      - nginx_basic_auth_password
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        PASSWORD=$$(cat /run/secrets/nginx_basic_auth_password)
+        HASH=$$(openssl passwd -apr1 "$$PASSWORD")
+        echo "admin:$$HASH" > /etc/nginx/.htpasswd
+        exec nginx -g 'daemon off;' "$$@"
+
+networks:
+  proxy:
+    external: true
+
+secrets:
+  nginx_basic_auth_password:
+    file: ../../secrets/nginx-basic-auth-password

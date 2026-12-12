@@ -1,0 +1,58 @@
+services:
+  postgresql:
+    image: postgres:latest
+    container_name: postgresql
+    restart: unless-stopped
+    networks:
+      - internal
+    environment:
+      POSTGRES_DB: artifactorydb
+      POSTGRES_USER: artifactory
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgresql_password
+    volumes:
+      - ../../data/postgresql:/var/lib/postgresql
+    secrets:
+      - postgresql_password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U artifactory -d artifactorydb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  artifactory:
+    image: releases-docker.jfrog.io/jfrog/artifactory-cpp-ce:latest
+    container_name: artifactory
+    restart: unless-stopped
+    mem_limit: 4g
+    networks:
+      - internal
+      - proxy
+    environment:
+      JF_SHARED_DATABASE_TYPE: postgresql
+      JF_SHARED_DATABASE_DRIVER: org.postgresql.Driver
+      JF_SHARED_DATABASE_URL: jdbc:postgresql://postgresql:5432/artifactorydb
+      JF_SHARED_DATABASE_USERNAME: artifactory
+      JF_JFCONNECT_ENABLED: "false"
+    volumes:
+      - ../../data/artifactory:/var/opt/jfrog/artifactory
+    secrets:
+      - postgresql_password
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        export JF_SHARED_DATABASE_PASSWORD=$$(cat /run/secrets/postgresql_password)
+        exec /entrypoint-artifactory.sh "$$@"
+    depends_on:
+      postgresql:
+        condition: service_healthy
+
+networks:
+  internal:
+  proxy:
+    external: true
+
+secrets:
+  postgresql_password:
+    file: ../../secrets/postgresql-password

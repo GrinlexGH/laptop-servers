@@ -1,0 +1,49 @@
+services:
+  minecraft:
+    image: itzg/minecraft-server:latest
+    container_name: minecraft
+    restart: unless-stopped
+    ports:
+      - "25565:25565"
+      - "127.0.0.1:25575:25575"
+      - "24454:24454/udp"
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    environment:
+      EULA: "TRUE"
+      TYPE: "NEOFORGE"
+      VERSION: "1.21.1"
+      MEMORY: "8G"
+      ENABLE_RCON: "true"
+      ENABLE_WHITELIST: "true"
+      RCON_PASSWORD_FILE: /run/secrets/minecraft_rcon_password
+    volumes:
+      - ../../data/minecraft:/data
+    secrets:
+      - minecraft_rcon_password
+
+  mc-backup:
+    image: itzg/mc-backup:latest
+    container_name: mc-backup
+    restart: unless-stopped
+    environment:
+      RCON_HOST: minecraft
+      RCON_PORT: "25575"
+      RCON_PASSWORD_FILE: /run/secrets/minecraft_rcon_password
+      BACKUP_INTERVAL: "24h"
+      INITIAL_DELAY: "2m"
+      PRUNE_BACKUPS_DAYS: "7"
+      EXCLUDES: "*.jar,cache,logs,libraries,.cache,.mixin.out"
+    volumes:
+      - ../../data/minecraft:/data:ro
+      - ../../backups/minecraft:/backups
+    secrets:
+      - minecraft_rcon_password
+    depends_on:
+      minecraft:
+        condition: service_healthy
+
+secrets:
+  minecraft_rcon_password:
+    file: ../../secrets/minecraft-rcon-password

@@ -1,0 +1,26 @@
+services:
+  conan-notifier:
+    build: ./app
+    container_name: conan-notifier
+    restart: unless-stopped
+    environment:
+      TELEGRAM_BOT_TOKEN_FILE: /run/secrets/conan_notifier_telegram_bot_token
+      TELEGRAM_CHAT_ID_FILE: /run/secrets/telegram_chat_id
+      GITHUB_TOKEN_FILE: /run/secrets/github_token
+      CONFIG_PATH: /config/libraries.toml
+      DB_PATH: /data/state.db
+    volumes:
+      - ./libraries.toml:/config/libraries.toml:ro
+      - ../../data/conan-notifier:/data
+    secrets:
+      - github_token
+      - telegram_chat_id
+      - conan_notifier_telegram_bot_token
+
+secrets:
+  github_token:
+    file: ../../secrets/github-token
+  telegram_chat_id:
+    file: ../../secrets/telegram-chat-id
+  conan_notifier_telegram_bot_token:
+    file: ../../secrets/conan-notifier-telegram-bot-token

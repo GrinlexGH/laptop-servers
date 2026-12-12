@@ -1,0 +1,67 @@
+interval_minutes = 60
+
+[libraries.Catch2]
+repo = "catchorg/Catch2"
+
+[libraries.EnTT]
+repo = "skypjack/entt"
+
+[libraries.fmt]
+repo = "fmtlib/fmt"
+
+[libraries.glbinding]
+repo = "cginternals/glbinding"
+
+[libraries.GLM]
+repo = "g-truc/glm"
+
+[libraries.SDL]
+repo = "libsdl-org/SDL"
+
+[libraries.SDL_image]
+repo = "libsdl-org/SDL_image"
+
+[libraries.SDL_mixer]
+repo = "libsdl-org/SDL_mixer"
+
+[libraries.SDL_ttf]
+repo = "libsdl-org/SDL_ttf"
+
+[libraries.Slang]
+repo = "shader-slang/slang"
+
+[libraries."Steamworks SDK"]
+repo = "rlabrecque/SteamworksSDK"
+mode = "commit"
+
+[libraries.tinyobjloader]
+repo = "tinyobjloader/tinyobjloader"
+mode = "tag"
+
+[libraries.Tracy]
+repo = "wolfpld/tracy"
+
+[libraries.vk-bootstrap]
+repo = "charles-lunarg/vk-bootstrap"
+mode = "tag"
+
+[libraries.volk]
+repo = "zeux/volk"
+mode = "tag"
+tag_regex = "^vulkan-sdk.*"
+
+[libraries.Vulkan-Headers]
+repo = "KhronosGroup/Vulkan-Headers"
+mode = "tag"
+tag_regex = '^v\d+\.\d+\.\d+$'
+
+[libraries."Vulkan Memory Allocator"]
+repo = "GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator"
+mode = "tag"
+
+[libraries.VulkanMemoryAllocator-Hpp]
+repo = "YaaZ/VulkanMemoryAllocator-Hpp"
+mode = "tag"
+
+[libraries."Vulkan Validation Layers"]
+repo = "KhronosGroup/Vulkan-ValidationLayers"

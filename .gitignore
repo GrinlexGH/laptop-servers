@@ -1,0 +1,12 @@
+# Data
+/data/
+/secrets/
+/backups/
+
+# Other
+*.tar.gz
+*.zip
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
